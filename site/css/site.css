@@ -34,12 +34,14 @@ h2 { font-size: clamp(1.5rem, 4.5vw, 2.2rem); font-weight: 800; margin-bottom: .
 .nav a:hover { border-bottom-color: var(--muted); color: var(--ink); }
 
 /* landing: the poster is the first screen */
-.hero { background: var(--deep); padding: 20px 0 28px; }
+.hero { background: radial-gradient(circle at 50% 100%, transparent 56%, #0C2E40 58%, #0C2E40 62%, transparent 64%) 0 0 / 40px 40px, radial-gradient(circle at 50% 100%, transparent 56%, #0C2E40 58%, #0C2E40 62%, transparent 64%) 20px 20px / 40px 40px, var(--deep); padding: 20px 0 28px; position: relative; overflow: hidden; }
+.hero-stamp { position: absolute; right: 14px; top: 6px; border: 3px solid var(--signal); color: var(--signal); padding: 2px 8px; border-radius: 8px; font-weight: 900; font-size: .8125rem; letter-spacing: .1em; text-transform: uppercase; transform: rotate(4deg); background: var(--deep); z-index: 1; }
 .hero h1 { color: var(--ink); }
 .lede { text-wrap: balance; margin: .5rem 0 1rem; font-size: 1.05rem; color: var(--muted); max-width: 48ch; }
-.poster { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.poster { list-style: none; margin: 0; padding: 22px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 8px; }
 .tile { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; height: 100%; padding: 12px 6px 12px; text-align: center; text-decoration: none; background: var(--raise); border: 3px solid var(--hue); border-radius: 14px; min-height: 44px; }
-.tile .glyph { width: min(88px, 100%); height: auto; }
+.glyph { overflow: visible; }
+.tile .glyph { width: min(96px, 100%); height: auto; margin-top: -26px; }
 .tile .t-name { font-weight: 800; font-size: .875rem; line-height: 1.15; display: flex; align-items: center; text-align: center; }
 .tile .t-fig { font-size: .875rem; color: var(--muted); line-height: 1; }
 .tile .t-score { display: flex; flex-direction: column; align-items: center; gap: 3px; }
@@ -52,9 +54,9 @@ h2 { font-size: clamp(1.5rem, 4.5vw, 2.2rem); font-weight: 800; margin-bottom: .
 .meter { display: inline-flex; gap: 2px; vertical-align: middle; }
 .meter .cell { width: 6px; height: 12px; border: 1.5px solid var(--muted); border-radius: 1px; }
 .meter .cell.on { background: var(--c); border-color: var(--c); }
-@media (min-width: 400px) { .tile .glyph { width: min(104px, 100%); } .tile .t-name { font-size: .9rem; } .meter .cell { width: 7px; } }
-@media (min-width: 700px) { .hero { padding: 32px 0 40px; } .tile { padding: 16px 10px; gap: 8px; } .tile .glyph { width: min(150px, 100%); } .tile .t-name { font-size: 1.05rem; } .tile .t-fig .n { font-size: 2rem; } .poster { gap: 12px; } .meter .cell { width: 9px; height: 14px; } }
-@media (min-width: 1000px) { .poster { grid-template-columns: repeat(6, 1fr); } .tile .glyph { width: min(150px, 100%); } }
+@media (min-width: 400px) { .tile .glyph { width: min(108px, 100%); } .tile .t-name { font-size: .9rem; } .meter .cell { width: 7px; } }
+@media (min-width: 700px) { .hero { padding: 32px 0 40px; } .tile { padding: 16px 10px; gap: 8px; } .tile .glyph { width: min(150px, 100%); margin-top: -44px; } .tile .t-name { font-size: 1.05rem; } .poster { padding-top: 38px; } .tile .t-fig .n { font-size: 2rem; } .poster { gap: 12px; } .meter .cell { width: 9px; height: 14px; } }
+@media (min-width: 1000px) { .poster { grid-template-columns: repeat(6, 1fr); } .tile .glyph { width: min(156px, 100%); } .hero-stamp { right: 40px; top: 36px; font-size: 1.4rem; padding: 8px 18px; } }
 .block { padding: 36px var(--pad) 8px; }
 .block + .block { padding-top: 28px; }
 .rank { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; max-width: 760px; }

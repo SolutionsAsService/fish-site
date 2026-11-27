@@ -101,50 +101,66 @@ def palette_report():
 
 # ---------- glyphs: one tub per flavour, a different thing stuck in the scoop
 
-def thing(shape, hx, ink):
-    """The object stuck in the scoop, drawn in the flavour colour on a cream scoop. Origin: scoop centre (60, 42)."""
-    c = hx
-    return f'<g stroke="{GROUND}" stroke-width="2.2" stroke-linejoin="round">{_thing(shape, c, ink)}</g>'
+def sparkle(x, y, s=1.0, c="#F3EEE2"):
+    return f'<path transform="translate({x} {y}) scale({s})" d="M0 -7 L1.8 -1.8 L7 0 L1.8 1.8 L0 7 L-1.8 1.8 L-7 0 L-1.8 -1.8Z" fill="{c}" opacity=".92"/>'
+
+
+def _fish(c, ink, tail_up=True):
+    return (f'<path d="M30 46 C42 24 74 20 92 34 L104 24 L102 44 L106 60 L92 52 C74 66 46 64 30 46Z" fill="{c}"/>'
+            f'<path d="M56 24 L64 10 L72 26Z" fill="{c}"/><circle cx="44" cy="42" r="3" fill="{ink}"/>'
+            f'<path d="M60 31 C62 40 62 48 60 57" stroke="{ink}" stroke-width="2" fill="none" opacity=".5"/>')
 
 
 def _thing(shape, c, ink):
+    """The object in the scoop, each drawn differently: a leaping salmon, a diving tuna, a spiky urchin on top,
+    roe rolling down the side, a nori sail on a stick, and one cod far too big."""
     if shape == "salmon":
-        return (f'<path d="M34 50 C44 30 70 24 90 32 L100 22 L98 40 L102 56 L90 48 C70 58 48 60 34 50Z" fill="{c}"/>'
-                f'<circle cx="46" cy="42" r="2.6" fill="{ink}"/><path d="M62 33 C64 41 64 48 62 55" stroke="{ink}" stroke-width="2" fill="none" opacity=".55"/>')
+        return (f'<g transform="translate(58 30) rotate(-38) translate(-60 -42)">{_fish(c, ink)}</g>'
+                f'<circle cx="22" cy="28" r="3.4" fill="{c}"/><circle cx="30" cy="14" r="2.4" fill="{c}"/><circle cx="100" cy="46" r="2.8" fill="{c}"/>')
     if shape == "tuna":
-        return (f'<path d="M28 44 C40 20 76 18 92 38 L106 24 L102 44 L108 62 L92 52 C76 68 40 66 28 44Z" fill="{c}"/>'
-                f'<path d="M58 22 L66 8 L72 24Z" fill="{c}"/><circle cx="42" cy="42" r="3" fill="{ink}"/>')
+        return f'<g transform="translate(62 34) rotate(72) scale(1.08) translate(-60 -42)">{_fish(c, ink)}</g>'
     if shape == "uni":
-        spikes = "".join(f'<line x1="60" y1="42" x2="{60 + 30 * math.cos(a):.1f}" y2="{42 + 30 * math.sin(a):.1f}" stroke="{c}" stroke-width="3.2" stroke-linecap="round"/>'
-                         for a in [i * math.pi / 8 for i in range(16)])
-        return spikes + f'<circle cx="60" cy="42" r="15" fill="{c}"/><circle cx="60" cy="42" r="5" fill="{ink}" opacity=".55"/>'
+        spikes = "".join(f'<line x1="60" y1="24" x2="{60 + 27 * math.cos(a):.1f}" y2="{24 + 27 * math.sin(a):.1f}" stroke="{c}" stroke-width="3.4" stroke-linecap="round"/>'
+                         for a in [i * math.pi / 9 for i in range(18)])
+        return spikes + f'<circle cx="60" cy="24" r="14" fill="{c}"/><circle cx="60" cy="24" r="5" fill="{ink}" opacity=".55"/>'
     if shape == "roe":
-        pts = [(44, 48), (58, 52), (72, 48), (51, 36), (66, 36), (79, 40), (58, 24), (72, 26), (40, 36)]
-        return "".join(f'<circle cx="{x}" cy="{y}" r="7.5" fill="{c}"/><circle cx="{x - 2}" cy="{y - 2}" r="2" fill="{ink}" opacity=".55"/>' for x, y in pts)
+        pts = [(48, 28), (60, 20), (72, 28), (54, 38), (68, 38), (36, 46), (30, 58), (88, 48), (94, 60), (60, 50)]
+        return "".join(f'<circle cx="{x}" cy="{y}" r="8" fill="{c}"/><circle cx="{x - 2.4}" cy="{y - 2.4}" r="2.2" fill="#F3EEE2" opacity=".8"/>' for x, y in pts)
     if shape == "nori":
-        sheet = f'<path d="M36 58 L48 22 L92 30 L82 64Z" fill="{c}"/>'
-        lines = "".join(f'<line x1="{44 + i * 2.5}" y1="{54 - i * 8}" x2="{86 + i * 1.5}" y2="{58 - i * 8 + 0}" stroke="{ink}" stroke-width="1.6" opacity=".45"/>' for i in range(4))
-        return sheet + lines
+        flag = f'<path d="M64 4 L102 14 L96 40 L62 32Z" fill="{c}"/>'
+        lines = "".join(f'<line x1="{66 + i}" y1="{9 + i * 7}" x2="{100 - i}" y2="{18 + i * 7}" stroke="{ink}" stroke-width="1.6" opacity=".45"/>' for i in range(3))
+        return f'<line x1="60" y1="60" x2="63" y2="2" stroke="#F3EEE2" stroke-width="3.4" stroke-linecap="round"/>' + flag + lines
     if shape == "cod":
-        return (f'<g transform="translate(60 44) rotate(-14) scale(1.32) translate(-60 -44)"><path d="M32 44 C44 26 72 22 90 36 L102 26 L100 44 L104 58 L90 50 C72 64 46 62 32 44Z" fill="{c}"/>'
+        return (f'<g transform="translate(60 34) rotate(-14) scale(1.42) translate(-60 -44)"><path d="M32 44 C44 26 72 22 90 36 L102 26 L100 44 L104 58 L90 50 C72 64 46 62 32 44Z" fill="{c}"/>'
                 f'<circle cx="44" cy="40" r="2.8" fill="{GROUND}"/><path d="M36 50 L28 62" stroke="{c}" stroke-width="3" stroke-linecap="round"/></g>')
     raise ValueError(shape)
 
 
 def glyph(f, size=120, label=None):
-    """Complete tub, 120 x 120 viewBox. Decorative unless `label` is given."""
+    """One tub with its scoop, 128 x 136 viewBox (headroom for what sticks out). Decorative unless `label` is given."""
     hx = f["hex"]
     scoop = "#F3EEE2"
-    fish_ink = GROUND
+    ink = GROUND
+    rip = "#BDB39C" if f["shape"] == "cod" else hx
+    lid = mix(hx, "#000000", .35)
+    hi, lo = mix(hx, "#FFFFFF", .3), mix(hx, "#000000", .22)
     aria = f'role="img" aria-label="{e(label)}"' if label else 'aria-hidden="true" focusable="false"'
-    body = (f'<ellipse cx="60" cy="116" rx="42" ry="3.4" fill="#000" opacity=".25"/>'
-            f'<circle cx="60" cy="42" r="30" fill="{scoop}"/>'
-            f'{thing(f["shape"], hx, fish_ink)}'
-            f'<rect x="14" y="62" width="92" height="12" rx="5" fill="{mix(hx, "#000000", .35)}"/>'
+    scales = "".join(f'<path d="M{36 + i * 10} 101 a5 5 0 0 1 10 0" stroke="{hx}" stroke-width="1.8" fill="none"/>' for i in range(5))
+    body = (f'<ellipse cx="60" cy="116" rx="44" ry="3.6" fill="#000" opacity=".28"/>'
+            f'<circle cx="60" cy="42" r="28" fill="{scoop}"/>'
+            f'<path d="M36 40 Q48 30 60 40 T86 38" stroke="{rip}" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>'
+            f'<path d="M34 51 Q47 43 60 51 T88 49" stroke="{rip}" stroke-width="4.4" stroke-linecap="round" fill="none" opacity=".75"/>'
+            f'<g stroke="{GROUND}" stroke-width="2.2" stroke-linejoin="round">{_thing(f["shape"], hx, ink)}</g>'
+            f'<rect x="14" y="62" width="92" height="12" rx="5" fill="{lid}"/>'
             f'<path d="M18 72 L102 72 L94 114 L26 114Z" fill="{hx}"/>'
-            f'<rect x="30" y="84" width="60" height="18" rx="3" fill="{GROUND}" opacity=".88"/>'
-            f'<rect x="34" y="89" width="26" height="3.4" rx="1.7" fill="{hx}"/><rect x="34" y="95" width="42" height="3.4" rx="1.7" fill="{hx}" opacity=".6"/>')
-    return f'<svg class="glyph" viewBox="0 0 120 120" width="{size}" height="{size}" {aria}>{body}</svg>'
+            f'<path d="M24 72 L38 72 L34 114 L28 114Z" fill="{hi}" opacity=".5"/><path d="M88 72 L102 72 L94 114 L82 114Z" fill="{lo}" opacity=".55"/>'
+            f'<rect x="30" y="82" width="60" height="22" rx="4" fill="{GROUND}" opacity=".9"/>'
+            f'<rect x="35" y="86" width="34" height="3.6" rx="1.8" fill="{hx}"/>{scales}'
+            f'<g fill="{scoop}"><rect x="29" y="53" width="62" height="9"/><circle cx="31" cy="59" r="8"/><circle cx="45" cy="63" r="8"/><circle cx="60" cy="65" r="8"/><circle cx="75" cy="63" r="8"/><circle cx="89" cy="59" r="8"/>'
+            f'<rect x="38" y="62" width="7" height="14" rx="3.5"/><rect x="73" y="64" width="7" height="10" rx="3.5"/></g>'
+            f'{sparkle(12, 22, .9)}{sparkle(112, 30, .7)}{sparkle(104, 4, 1.0)}')
+    h = round(size * 136 / 128)
+    return f'<svg class="glyph" viewBox="-4 -16 128 136" width="{size}" height="{h}" {aria}>{body}</svg>'
 
 
 def meter(n, hx):
@@ -249,6 +265,7 @@ def page_index():
         chart += (f'<li><a href="{f["id"]}.html" aria-label="{e(f["name"])}, {f["cursed"]} out of 10 cursed"><span class="r-name">{e(f["name"])}</span>'
                   f'<span class="r-bar"><span style="width:{f["cursed"] * 10}%;--hue:{f["hex"]}"></span></span><span class="r-val">{f["cursed"]}</span></a></li>')
     body = f"""<section class="hero">
+  <p class="hero-stamp" aria-hidden="true">Do not eat</p>
   <div class="wrap">
     <p class="kicker">A fictional ice cream</p>
     <h1>Fish Ice Cream</h1>
