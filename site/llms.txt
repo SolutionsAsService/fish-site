@@ -1,0 +1,12 @@
+# Fish Ice Cream
+
+> A fictional ice cream with fish in it: six invented flavours, none for sale. Everything on the site is a joke except four plain facts listed on the about page, each with its source.
+
+- [Fish Ice Cream: six fictional flavours, none for sale](https://fish-site.shadw.app/): A fictional ice cream with fish in it: six invented flavours, 6 fish between them, none for sale. Do not eat.
+- [About Fish Ice Cream: it is not real · Fish Ice Cream](https://fish-site.shadw.app/about): Fish Ice Cream is a joke: the flavours, drawings and scores are invented. The four true facts on the site, where the colours come from, and how it is built.
+- [Salmon Swirl: a fictional fish ice cream flavour · Fish Ice Cream](https://fish-site.shadw.app/salmon-swirl): Salmon Swirl: Smoked-salmon pink, with vanilla underneath. Fictional flavour 1 of 6: 3 fish in the tub, cursedness 6 out of 10. Not for sale, do not eat.
+- [Tuna Ripple: a fictional fish ice cream flavour · Fish Ice Cream](https://fish-site.shadw.app/tuna-ripple): Tuna Ripple: One large tuna. One large problem. Fictional flavour 2 of 6: 1 fish in the tub, cursedness 9 out of 10. Not for sale, do not eat.
+- [Uni Gold: a fictional fish ice cream flavour · Fish Ice Cream](https://fish-site.shadw.app/uni-gold): Uni Gold: Sea urchin is not a fish. We checked. Fictional flavour 3 of 6: 0 fish in the tub, cursedness 7 out of 10. Not for sale, do not eat.
+- [Ikura Pop: a fictional fish ice cream flavour · Fish Ice Cream](https://fish-site.shadw.app/ikura-pop): Ikura Pop: Salmon roe that pops. In ice cream. On purpose. Fictional flavour 4 of 6: 0 fish in the tub, cursedness 8 out of 10. Not for sale, do not eat.
+- [Nori Mint: a fictional fish ice cream flavour · Fish Ice Cream](https://fish-site.shadw.app/nori-mint): Nori Mint: The gentle one. It is only seaweed. Fictional flavour 5 of 6: 0 fish in the tub, cursedness 3 out of 10. Not for sale, do not eat.
+- [Cod Cream: a fictional fish ice cream flavour · Fish Ice Cream](https://fish-site.shadw.app/cod-cream): Cod Cream: White, quiet and entirely sincere. Fictional flavour 6 of 6: 2 fish in the tub, cursedness 10 out of 10. Not for sale, do not eat.

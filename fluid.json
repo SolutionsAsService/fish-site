@@ -1,0 +1,5 @@
+{
+  "project": "fish-site",
+  "static_dir": "site",
+  "routes": [{ "pattern": "/", "target": "static" }]
+}
