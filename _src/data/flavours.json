@@ -3,7 +3,7 @@
  "ink": "#F3EEE2",
  "muted": "#A9BCC6",
  "signal": "#C8E83A",
- "palette_source": "The natural colours of the seafood on a sushi counter: salmon flesh, bluefin tuna, sea-urchin roe (uni), salmon roe (ikura), nori seaweed and cod flesh, on the deep-water dark the counter's ice bed would sit beside. Hex values chosen by eye from those foods, then adjusted until every pair measured at least 30 apart (CIE76) and every hue at least 3:1 on the ground; the measurements are recomputed by _src/build.py on every build.",
+ "palette_source": "The natural colours of the seafood on a sushi counter: salmon flesh, bluefin tuna, sea urchin (uni), salmon roe (ikura), nori and cod flesh, on the deep-water dark the counter's ice bed would sit beside. Hex values chosen by eye from those foods, then adjusted until every pair measured at least 30 apart (CIE76) and every hue at least 3:1 on the ground; the measurements are recomputed by _src/build.py on every build.",
  "flavours": [
   {
    "id": "salmon-swirl",
@@ -56,7 +56,7 @@
    "cursed": 7,
    "tag": "Sea urchin is not a fish. See the about page.",
    "text": [
-    "Uni is what sea urchin is called as food, and a sea urchin is not a fish at all: it is an echinoderm, in the same group as starfish. So the fish count on this tub is zero, which is the only reassuring number on the site.",
+    "In Japan, sea urchin is known as uni, and a sea urchin is not a fish at all: it is an echinoderm, in the same group as starfish. So the fish count on this tub is zero, which is the only reassuring number on the site.",
     "The flavour is golden, spiky and optimistic."
    ],
    "ingredients": [
@@ -96,9 +96,9 @@
    "shape": "nori",
    "fish": 0,
    "cursed": 3,
-   "tag": "The gentle one. It is only seaweed.",
+   "tag": "The gentle one. It is only nori.",
    "text": [
-    "Nori is seaweed, usually from red algae, the sheet around a sushi roll. Folded into mint ice cream it is, honestly, the least cursed flavour on the menu.",
+    "Nori is usually made from red algae. Folded into mint ice cream it is, honestly, the least cursed flavour on the menu.",
     "If you must try one, try this one, and keep your expectations at sea level."
    ],
    "ingredients": [
@@ -108,7 +108,7 @@
    ],
    "pair": "tuna-ripple",
    "pairtext": "Pairs badly with",
-   "contains": "seaweed, dairy"
+   "contains": "nori (red algae), dairy"
   },
   {
    "id": "cod-cream",

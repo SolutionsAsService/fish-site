@@ -179,7 +179,7 @@ def layout(name, title, description, body, crumb=None, wash=None, extra_ld=None,
 <meta property="og:image" content="{DOMAIN}{ogimage}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Six ice cream tubs in a row, each topped with a different seafood: salmon, tuna, sea urchin, salmon roe, seaweed and cod. Text: Fish Ice Cream, not for sale.">
+<meta property="og:image:alt" content="Six ice cream tubs in a row, each with something from the sea stuck in the scoop: salmon, tuna, sea urchin, salmon roe, nori and cod. Text: Fish Ice Cream, not for sale.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ld}</script>"""
     robots = "noindex" if name == "404" else "index, follow, max-image-preview:large"
@@ -252,7 +252,7 @@ def page_index():
   <div class="wrap">
     <p class="kicker">A fictional ice cream</p>
     <h1>Fish Ice Cream</h1>
-    <p class="lede">Six flavours, each with a different seafood in it. None of them exist. Open a tub.</p>
+    <p class="lede">Six flavours, each with something from the sea in it. None of them exist. Open a tub.</p>
     <ul class="poster" aria-label="The six flavours">{tiles}</ul>
     <p class="poster-note">Every number here is invented: the fish in each tub, and the score out of 10 for how cursed the site's author finds the flavour. {WORDS[len(FL)].capitalize()} flavours, {WORDS[total_fish]} fish between them, {WORDS[len(zero)]} flavours with none.</p>
   </div>
@@ -264,10 +264,10 @@ def page_index():
 </section>
 <section class="wrap block" aria-labelledby="real-h">
   <h2 id="real-h">What is real and what is not</h2>
-  <p>The flavours, the tubs and the scores are invented, and the pictures are drawings made for this site. A few things on it are true: a sea urchin is not a fish; uni is sea urchin as food; nori is seaweed; ikura is salmon roe. <a href="about.html">The about page</a> lists each one and where it comes from.</p>
+  <p>The flavours, the tubs and the scores are invented, and the pictures are drawings made for this site. A few things on it are true: a sea urchin is not a fish; uni is the Japanese name for sea urchin; nori is usually made from red algae; ikura is salmon roe. <a href="about.html">The about page</a> lists each one and where it comes from.</p>
 </section>"""
     return layout("index", "Fish Ice Cream: six fictional flavours, none for sale",
-                  f"A fictional ice cream with fish in it: six invented flavours, {total_fish} fish between them, none for sale. Do not eat.", body)
+                  f"A fictional ice cream with fish in it: six invented flavours, {WORDS[total_fish]} fish between them, none for sale. Do not eat.", body)
 
 
 def page_flavour(i):
@@ -281,7 +281,7 @@ def page_flavour(i):
     body = f"""<article class="wrap flavour">
   <p class="crumb"><a href="index.html">Flavours</a> <span aria-hidden="true">/</span> {e(f["name"])}</p>
   <div class="f-grid">
-    <div class="f-art">{glyph(f, 320, label=f"A tub of {f['name']} ice cream: a cream scoop on top with {f['shape'] if f['shape'] not in ('roe', 'nori', 'uni') else {'roe': 'a heap of orange salmon roe', 'nori': 'a torn sheet of seaweed', 'uni': 'a spiky sea urchin'}[f['shape']]} stuck in it, drawn in {f['name'].split()[0].lower()} colours. Drawing, not a photograph.")}</div>
+    <div class="f-art">{glyph(f, 320, label=f"A tub of {f['name']} ice cream: a cream scoop on top with {f['shape'] if f['shape'] not in ('roe', 'nori', 'uni') else {'roe': 'a heap of orange salmon roe', 'nori': 'a torn sheet of nori', 'uni': 'a spiky sea urchin'}[f['shape']]} stuck in it, drawn in {f['name'].split()[0].lower()} colours. Drawing, not a photograph.")}</div>
     <div class="f-text">
       <p class="kicker">Flavour {i + 1} of {len(FL)} · fictional</p>
       <h1>{e(f["name"])}</h1>
@@ -311,9 +311,9 @@ def page_flavour(i):
 
 FACTS = [
     ("Sea urchins are not fish.", "They belong to a group of animals (the phylum Echinodermata) that also includes starfish, sea cucumbers and sand dollars.", "Sea urchin, Wikipedia", "https://en.wikipedia.org/wiki/Sea_urchin"),
-    ("Uni is sea urchin as food.", "The Sea urchin article uses \u201cuni\u201d for the harvested, edible sea urchin.", "Sea urchin, Wikipedia", "https://en.wikipedia.org/wiki/Sea_urchin"),
+    ("Uni is the Japanese name for sea urchin.", "The Sea urchin article says: \u201cIn Japan, sea urchin is known as uni.\u201d", "Sea urchin, Wikipedia", "https://en.wikipedia.org/wiki/Sea_urchin"),
     ("Ikura is salmon roe.", "In Japan, salmon caviar is known as ikura; red caviar is the roe of salmonid fishes.", "Red caviar (Ikura), Wikipedia", "https://en.wikipedia.org/wiki/Ikura"),
-    ("Nori is seaweed.", "It is usually made from species of the red algae genus Pyropia.", "Nori, Wikipedia", "https://en.wikipedia.org/wiki/Nori"),
+    ("Nori is usually made from red algae.", "The Nori article says it is \u201cusually made from species of the red algae genus Pyropia.\u201d", "Nori, Wikipedia", "https://en.wikipedia.org/wiki/Nori"),
 ]
 
 
@@ -336,6 +336,7 @@ def page_about():
   <p>The closest pair of hues on the site is {de_min:.0f} apart (CIE76), and the wasabi-green signal colour used for warnings is held back for that one job. Every colour sits on the same deep-water ground, and a flavour page tints that ground with its own colour. The site has one dark colour scheme.</p>
   <h2 id="made">How it is made</h2>
   <p>It is a static site: no framework and nothing to install. <code>_src/build.py</code> draws every tub as inline SVG from <code>_src/data/flavours.json</code> and checks its own links, contrast and figures; <code>_src/check_figures.py</code> recomputes the numbers a second way. Code is MIT. Made by SolutionsAsService.</p>
+  <p>In the text, numbers below ten are spelled out when they count things; scores and fish counts in the stats are digits.</p>
   <p><a class="src" href="https://github.com/SolutionsAsService/fish-site">Source code on GitHub</a></p>
 </article>"""
     return layout("about", "About Fish Ice Cream: it is not real · Fish Ice Cream",
@@ -428,6 +429,8 @@ def main():
         pages[f["id"]] = page_flavour(i)
     OUT.mkdir(exist_ok=True)
     for n, s in pages.items():
+        s = re.sub(r"(?<=[A-Za-z])'(?=[a-z])", "\u2019", s)  # typographic apostrophes (Bringhurst R3 F1)
+        pages[n] = s
         (OUT / f"{n}.html").write_text(s, encoding="utf-8")
     (OUT / "favicon.svg").write_text(FAVICON, encoding="utf-8")
     listed = [n for n in pages if n != "404"]
