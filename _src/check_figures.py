@@ -28,7 +28,9 @@ for (slug, name, fish, cur), f in zip(tiles, FL):
     chk(f"home tile {f['name']}: fish", fish, f["fish"])
     chk(f"home tile {f['name']}: cursed", cur, f["cursed"])
 t = text("index.html")
-m = re.search(r"(\d+) flavours, (\d+) fish between them, (\d+) flavours with none", t)
+NUM = {w: str(i) for i, w in enumerate("no one two three four five six seven eight nine ten".split())}
+m = re.search(r"(\w+) flavours, (\w+) fish between them, (\w+) flavours with none", t)
+m = type("M", (), {"group": lambda self, i, _m=m: NUM[_m.group(i).lower()]})()
 chk("home: flavours", m.group(1), len(FL))
 chk("home: fish total", m.group(2), sum(f["fish"] for f in FL))
 chk("home: flavours with no fish", m.group(3), sum(1 for f in FL if f["fish"] == 0))
@@ -36,7 +38,7 @@ top, bot = max(FL, key=lambda f: f["cursed"]), min(FL, key=lambda f: f["cursed"]
 m = re.search(r"(.+?) scores (\d+) out of 10; (.+?) scores (\d+)\. The scores", t.split("from most to least cursed")[1])
 chk("home ranking: top", (m.group(1).strip(), m.group(2)), (top["name"], str(top["cursed"])))
 chk("home ranking: bottom", (m.group(3), m.group(4)), (bot["name"], str(bot["cursed"])))
-order = re.findall(r'<li><a href="[^"]+\.html"><span class="r-name">(.*?)</span>', home)
+order = re.findall(r'<li><a href="[^"]+\.html"[^>]*><span class="r-name">(.*?)</span>', home)
 chk("home ranking: order", ",".join(order), ",".join(f["name"] for f in sorted(FL, key=lambda f: -f["cursed"])))
 for i, f in enumerate(FL):
     p = raw(f"{f['id']}.html")

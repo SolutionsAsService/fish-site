@@ -1,39 +1,135 @@
 {
-  "ground": "#0A2433",
-  "ink": "#F3EEE2",
-  "muted": "#A9BCC6",
-  "signal": "#C8E83A",
-  "palette_source": "The natural colours of the seafood on a sushi counter: salmon flesh, bluefin tuna, sea-urchin roe (uni), salmon roe (ikura), nori seaweed and cod flesh, on the deep-water dark the counter's ice bed would sit beside. Hex values chosen by eye from those foods, then adjusted until every pair measured at least 30 apart (CIE76) and every hue at least 3:1 on the ground; the measurements are recomputed by _src/build.py on every build.",
-  "flavours": [
-    {"id": "salmon-swirl", "name": "Salmon Swirl", "hex": "#FF8F7A", "shape": "salmon", "fish": 3, "cursed": 6,
-     "tag": "Smoked-salmon pink, with vanilla underneath.",
-     "text": ["A ribbon of pink ripples through vanilla. It looks like a dessert from a distance and like a mistake from a spoon's length.", "Serve it very cold, so the fish has no time to say anything."],
-     "ingredients": ["vanilla ice cream", "salmon (three, whole)", "a ribbon of pink sauce of unknown intent"],
-     "pair": "nori-mint", "pairtext": "Pairs badly with"},
-    {"id": "tuna-ripple", "name": "Tuna Ripple", "hex": "#E8324B", "shape": "tuna", "fish": 1, "cursed": 9,
-     "tag": "One large tuna. One large problem.",
-     "text": ["Raspberry-red ripple, one whole tuna, and a cone that was not built for it.", "It is the only flavour the tub has to be held with both hands."],
-     "ingredients": ["strawberry ice cream", "tuna (one, large)", "a cone with regrets"],
-     "pair": "cod-cream", "pairtext": "Pairs badly with"},
-    {"id": "uni-gold", "name": "Uni Gold", "hex": "#F6B73C", "shape": "uni", "fish": 0, "cursed": 7,
-     "tag": "Sea urchin is not a fish. We checked.",
-     "text": ["Uni is what sea urchin is called as food, and a sea urchin is not a fish at all: it is an echinoderm, in the same group as starfish. So the fish count on this tub is zero, which is the only reassuring number on the site.", "The flavour is golden, spiky and optimistic."],
-     "ingredients": ["custard ice cream", "sea urchin (not a fish)", "a spine, for decoration"],
-     "pair": "ikura-pop", "pairtext": "Pairs badly with"},
-    {"id": "ikura-pop", "name": "Ikura Pop", "hex": "#FF5B12", "shape": "roe", "fish": 0, "cursed": 8,
-     "tag": "Salmon roe that pops. In ice cream. On purpose.",
-     "text": ["Ikura is salmon roe: the orange eggs. Here they are folded through orange ice cream so every spoonful pops, which nobody asked for.", "There are no whole fish in this one, only the idea of them, in bulk."],
-     "ingredients": ["orange ice cream", "salmon roe (a spoonful, then another)", "a popping sound"],
-     "pair": "salmon-swirl", "pairtext": "Pairs badly with"},
-    {"id": "nori-mint", "name": "Nori Mint", "hex": "#2FB57F", "shape": "nori", "fish": 0, "cursed": 3,
-     "tag": "The gentle one. It is only seaweed.",
-     "text": ["Nori is dried seaweed made from red algae, the sheet around a sushi roll. Folded into mint ice cream it is, honestly, the least cursed flavour on the menu.", "If you must try one, try this one, and keep your expectations at sea level."],
-     "ingredients": ["mint ice cream", "nori (a sheet, torn)", "a sprinkle of calm"],
-     "pair": "tuna-ripple", "pairtext": "Pairs badly with"},
-    {"id": "cod-cream", "name": "Cod Cream", "hex": "#EEE6D6", "shape": "cod", "fish": 2, "cursed": 10,
-     "tag": "White, quiet and entirely sincere.",
-     "text": ["Plain cream, two cod, and no other colour to hide behind. It looks like vanilla and it is not.", "It is rated 10 out of 10 by the site's author, who has not tasted it and does not plan to."],
-     "ingredients": ["cream", "cod (two, white)", "an apology"],
-     "pair": "uni-gold", "pairtext": "Pairs badly with"}
-  ]
+ "ground": "#0A2433",
+ "ink": "#F3EEE2",
+ "muted": "#A9BCC6",
+ "signal": "#C8E83A",
+ "palette_source": "The natural colours of the seafood on a sushi counter: salmon flesh, bluefin tuna, sea-urchin roe (uni), salmon roe (ikura), nori seaweed and cod flesh, on the deep-water dark the counter's ice bed would sit beside. Hex values chosen by eye from those foods, then adjusted until every pair measured at least 30 apart (CIE76) and every hue at least 3:1 on the ground; the measurements are recomputed by _src/build.py on every build.",
+ "flavours": [
+  {
+   "id": "salmon-swirl",
+   "name": "Salmon Swirl",
+   "hex": "#FF8F7A",
+   "shape": "salmon",
+   "fish": 3,
+   "cursed": 6,
+   "tag": "Smoked-salmon pink, with vanilla underneath.",
+   "text": [
+    "A ribbon of pink ripples through vanilla. It looks like a dessert from a distance and like a mistake from a spoon's length.",
+    "Serve it very cold, so the fish has no time to say anything."
+   ],
+   "ingredients": [
+    "vanilla ice cream",
+    "salmon (three, whole)",
+    "a ribbon of pink sauce of unknown intent"
+   ],
+   "pair": "nori-mint",
+   "pairtext": "Pairs badly with",
+   "contains": "fish, dairy"
+  },
+  {
+   "id": "tuna-ripple",
+   "name": "Tuna Ripple",
+   "hex": "#E8324B",
+   "shape": "tuna",
+   "fish": 1,
+   "cursed": 9,
+   "tag": "One large tuna. One large problem.",
+   "text": [
+    "Strawberry-red ripple, one whole tuna, and a cone that was not built for it.",
+    "It is the only flavour the tub has to be held with both hands."
+   ],
+   "ingredients": [
+    "strawberry ice cream",
+    "tuna (one, large)",
+    "a cone with regrets"
+   ],
+   "pair": "cod-cream",
+   "pairtext": "Pairs badly with",
+   "contains": "fish, dairy"
+  },
+  {
+   "id": "uni-gold",
+   "name": "Uni Gold",
+   "hex": "#F6B73C",
+   "shape": "uni",
+   "fish": 0,
+   "cursed": 7,
+   "tag": "Sea urchin is not a fish. See the about page.",
+   "text": [
+    "Uni is what sea urchin is called as food, and a sea urchin is not a fish at all: it is an echinoderm, in the same group as starfish. So the fish count on this tub is zero, which is the only reassuring number on the site.",
+    "The flavour is golden, spiky and optimistic."
+   ],
+   "ingredients": [
+    "custard ice cream",
+    "sea urchin (not a fish)",
+    "a spine, for decoration"
+   ],
+   "pair": "ikura-pop",
+   "pairtext": "Pairs badly with",
+   "contains": "sea urchin, dairy"
+  },
+  {
+   "id": "ikura-pop",
+   "name": "Ikura Pop",
+   "hex": "#FF5B12",
+   "shape": "roe",
+   "fish": 0,
+   "cursed": 8,
+   "tag": "Salmon roe that pops. In ice cream. On purpose.",
+   "text": [
+    "Ikura is salmon roe: the orange eggs. Here they are folded through orange ice cream so every spoonful pops, which nobody asked for.",
+    "There are no whole fish in this one, only the idea of them, in bulk."
+   ],
+   "ingredients": [
+    "orange ice cream",
+    "salmon roe (a spoonful, then another)",
+    "a popping sound"
+   ],
+   "pair": "salmon-swirl",
+   "pairtext": "Pairs badly with",
+   "contains": "fish roe, dairy"
+  },
+  {
+   "id": "nori-mint",
+   "name": "Nori Mint",
+   "hex": "#2FB57F",
+   "shape": "nori",
+   "fish": 0,
+   "cursed": 3,
+   "tag": "The gentle one. It is only seaweed.",
+   "text": [
+    "Nori is seaweed, usually from red algae, the sheet around a sushi roll. Folded into mint ice cream it is, honestly, the least cursed flavour on the menu.",
+    "If you must try one, try this one, and keep your expectations at sea level."
+   ],
+   "ingredients": [
+    "mint ice cream",
+    "nori (a sheet, torn)",
+    "a sprinkle of calm"
+   ],
+   "pair": "tuna-ripple",
+   "pairtext": "Pairs badly with",
+   "contains": "seaweed, dairy"
+  },
+  {
+   "id": "cod-cream",
+   "name": "Cod Cream",
+   "hex": "#EEE6D6",
+   "shape": "cod",
+   "fish": 2,
+   "cursed": 10,
+   "tag": "White, quiet and entirely sincere.",
+   "text": [
+    "Plain cream, two cod, and no other colour to hide behind. It looks like vanilla and it is not.",
+    "It is rated 10 out of 10 by the site's author, who has not tasted it and does not plan to."
+   ],
+   "ingredients": [
+    "cream",
+    "cod (two, white)",
+    "an apology"
+   ],
+   "pair": "uni-gold",
+   "pairtext": "Pairs badly with",
+   "contains": "fish, dairy"
+  }
+ ]
 }
