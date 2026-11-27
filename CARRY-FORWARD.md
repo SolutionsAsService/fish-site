@@ -14,3 +14,7 @@ Facts this run established by measurement. Read before any later run on this pro
 | A seat can be wrong about a fact: Bringhurst R2 called the cod screenshot stale when it already showed the current text; Debord R1 asked for a quote that was in an agent's report. Test an objection's premise first (OVERRULE with the measurement). | R1/R2 resolutions | M6 |
 | `text-wrap: balance` on the lede removed the orphan "it." at 375; at 1280 the break "seafood / in it" splits a phrase. | landing screenshots | M6 |
 | System-ui at weight 900 varies by device (some faces drop to 700 or synthesise bold); not measured on another platform. | Bringhurst R2 F7, not reproduced | M6 |
+| One scoop-and-topper on one vessel reads as a palette swap even with six toppers and six hues; a different vessel per item (tub, cone, bowl, jar, roll, tin) is what made the six read as six objects (Shklovsky R5 object, R6 pass; Johnson R5 "told apart at a glance"). | panel/R5, panel/R6 | M7 |
+| A decorative stamp placed absolute at the top right overlaps the h1 below about 700 px; keep it in the flow on phones (the measured overlap was at 375). | screenshot at 375 | M7 |
+| An illustration that must "break the frame" needs a clear overshoot (about 40 px on phones, 64 px on desktop); a tail touching the border reads as overflow. | Johnson R5 F4, re-taken screenshots | M7 |
+

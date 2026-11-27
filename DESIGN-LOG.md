@@ -47,12 +47,15 @@ Depends on: M1, M3. Anchors: Stance *Looking Sideways*; Rule *Elements of Typogr
 ### Move M5: Shadw/Vercel, checks and the OG card (KEEP-THE-RULE)
 Depends on: M1. Anchors: Counterpoint *Form Follows Function*. Intent: make the guarantee checked, not remembered: build fails on a palette pair under 30, a hue under 3:1, a broken link/anchor, a duplicate id, bad JSON-LD, a relative og:image, a Shadw/Vercel file that disagrees; `check_figures.py` recomputes 51 printed figures from the data and the built HTML; `og_card.py` draws the card from the same tubs. Measured: the build caught the tuna red (2.99:1) and the tool run caught 2.94:1 and a 3.68:1 kicker.
 
+### Move M7: six different vessels (BREAK escalated; owner feedback "a b plus try and refine a better graphical version")
+Depends on: M1, M2, M6. Anchors: Breaker *Learning from Las Vegas*; Rule *Gestalt Principles of Perception*; Stance *The Art of Looking Sideways*. Intent: the owner graded the run B+ and asked for a better graphical version; the panel's one open graphic finding (Shklovsky R1 F3, R5 F2) was that only the topper and the colour changed. Each flavour now has its own vessel (tub, waffle cone, bowl, glass jar, maki roll, fish tin), a scalloped scoop with drips and ripples, per-flavour sparkles, tubs that break their tile frame, a wave/scale pattern hero ground and a tilted "Do not eat" stamp. Alternatives rejected: a single hero illustration with the tiles below (summarises less, links separated from the picture); dropping the score bar from the tile (Krug and Holmes asked for the numeral and bar). Consequence: the tile grammar (name, numeral, bar) is unchanged and Shklovsky still calls it habit (R6 F2, optional). Measured: poster bottom 595/800 (1280), 664/812 (375), no sideways scroll, floor 12 of 12, contrast fails 0, figures 51/0.
+
 ### Move M6: panel fixes, with a BREAK escalation (KEEP-THE-RULE; Cod Cream is BREAK)
 Depends on: M2, M4. Anchors: Rule *Elements of Typographic Style*; Breaker *Learning from Las Vegas*. Intent: answer R1/R2: score numeral and "cursed" on the tile, "Open a tub.", plain "Contains:" line, "We checked" removed, "churned" removed, no claim beyond the source, h1 letter-spacing 0, balanced wraps, one OG margin. Escalation of the existing device (Shklovsky R1 F3/F5): Cod Cream's fish is drawn too large, tilted and half behind the lid, the one tub that is visibly wrong. Alternatives rejected: a second layout for the cod page (a layout that "fails to behave" costs the Mobile Floor), a light scheme.
 
 ## 3. Panel Reports
 
-Seats: R0 six seats (Debord, Shklovsky, Holmes, Mace, Cairo, Krug); R1 the same six; R2 Krug, Bringhurst, Johnson (Bringhurst and Johnson are the 7th and 8th seats of the picker's panel, first seated here); R3 Bringhurst, Cairo, Debord; R4 Bringhurst, Debord (confirming the R3 objections only). Every verdict is a file in `panel/R0` to `panel/R3`; none was reconstructed. Findings are in those files; this table lists each seat's verdict and anchor.
+Seats: R5 Johnson, Shklovsky (the art was redrawn at the owner's request); R6 Shklovsky; R0 six seats (Debord, Shklovsky, Holmes, Mace, Cairo, Krug); R1 the same six; R2 Krug, Bringhurst, Johnson (Bringhurst and Johnson are the 7th and 8th seats of the picker's panel, first seated here); R3 Bringhurst, Cairo, Debord; R4 Bringhurst, Debord (confirming the R3 objections only). Every verdict is a file in `panel/R0` to `panel/R3`; none was reconstructed. Findings are in those files; this table lists each seat's verdict and anchor.
 
 | Round | Critic | Anchor used | Verdict |
 |---|---|---|---|
@@ -76,6 +79,9 @@ Seats: R0 six seats (Debord, Shklovsky, Holmes, Mace, Cairo, Krug); R1 the same 
 | R3 | Debord | The Society of the Spectacle | OBJECT (narrow: "uni", "seaweed", "seafood" not in a quote) |
 | R4 | Bringhurst | The Elements of Typographic Style | PASS (F4: "6 fish" in three descriptions) |
 | R4 | Debord | The Society of the Spectacle | OBJECT (one sentence: og:image:alt "different seafood", "only seaweed") |
+| R5 | Johnson | Designing with the Mind in Mind | PASS (stamp crowds the eyebrow at 375; frame break barely visible; salmon and tuna close) |
+| R5 | Shklovsky | Art as Technique | OBJECT (below the lid the six cups are one object; the tile is still a stat tile) |
+| R6 | Shklovsky | Art as Technique | PASS (the object is estranged; the frame is still decorated) |
 
 Andon pulled: none. Statements of meaning and artist questions: the seats were briefed from their seat files and returned findings in their own format; this run did not hold a spoken Critical Response Process, and says so.
 
@@ -125,6 +131,22 @@ Andon pulled: none. Statements of meaning and artist questions: the seats were b
 | Krug: "6/10" has no label | ADAPT (M6): "6/10 cursed" |
 | Johnson: fish count louder than the score | DEFERRED (taste) |
 
+#### Resolutions, round R5
+| Seat: finding | Resolution |
+|---|---|
+| Shklovsky: below the lid all six cups are one object (F2) | ADAPT (M7): six vessels |
+| Shklovsky: tail collides with a sparkle; sparkles are a stamp (F4, F5) | ADAPT (M7): per-flavour sparkle positions, the cod has one |
+| Shklovsky: the tile frame is a stat tile (F3) | DEFERRED: numerals and bar requested by Krug and Holmes; the tubs now pass the frame (M7) |
+| Johnson: stamp competes with the title at 375 (F2) | ADAPT (M7): the stamp sits above the eyebrow on phones |
+| Johnson: tub barely breaks the frame (F4) | ADAPT (M7): overshoot -40 px (phone), -64 px (desktop) |
+| Johnson: salmon and tuna differ only by hue (F1) | ADAPT (M7): the tuna is in a cone |
+| Johnson: fish count competes with the score (F5) | DEFERRED (taste; repeat of R2 F4) |
+
+#### Resolutions, round R6
+| Seat: finding | Resolution |
+|---|---|
+| Shklovsky: tile frame still stands (F2); shared shadow and sparkle (F4) | DEFERRED (optional; one tile breaking its frame, varied shadows) |
+
 ## 4. Anchor Ledger
 
 | Anchor | Role | Status | Evidence | Note |
@@ -169,7 +191,7 @@ Live Frontier: the table in section 1, updated: nothing OPEN after M6; four DEFE
 
 **Stop test.**
 - S1 Frontier: no OPEN items; four DEFERRED with reasons (section 1). Met.
-- S2 A WHOLE round with PASS from every required critic and no Andon: **not met.** R3 returned OBJECT from Bringhurst and Debord (narrow); R4 (a confirming round of two seats, not WHOLE) returned PASS from Bringhurst and OBJECT from Debord, whose last two sentences were fixed after the round and not re-judged.
+- S2 A WHOLE round with PASS from every required critic and no Andon: **not met.** The last judged state (R5/R6) has PASS from Johnson and Shklovsky; the other required seats last sat on the earlier art (R3/R4), and Debord's last two sentences were never re-judged. R3 returned OBJECT from Bringhurst and Debord (narrow); R4 (a confirming round of two seats, not WHOLE) returned PASS from Bringhurst and OBJECT from Debord, whose last two sentences were fixed after the round and not re-judged.
 - S3 Saturation (two consecutive quiet WHOLE rounds): **not met.** Every round from R0 to R3 produced ADAPTs.
 - S4 Ambition push: Cod Cream's tub (oversized, tilted, half behind the lid) is the push of the Breaker (the sign as the building). Measured delta: the cod's drawn width went from the same silhouette as the others to a fish ~1.3 times the scoop, 14 degrees off level (visible in panel/R1/cod-cream-1280.png before and after); R2 Johnson F5 judged it "a genuine pop-out". Whether the other five stay too tame (Shklovsky R1 F2/F3) is DEFERRED. Met as a push; not re-run through S2/S3.
 - S5 Dotted edges: `venturi2 -.-> sullivan` applied (the build refuses a wrong figure); the others declined with reasons (section 1). Met.
