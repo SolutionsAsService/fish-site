@@ -24,7 +24,8 @@
    ],
    "pair": "nori-mint",
    "pairtext": "Pairs badly with",
-   "contains": "fish, dairy"
+   "contains": "fish, dairy",
+   "vessel": "tub"
   },
   {
    "id": "tuna-ripple",
@@ -45,7 +46,8 @@
    ],
    "pair": "cod-cream",
    "pairtext": "Pairs badly with",
-   "contains": "fish, dairy"
+   "contains": "fish, dairy",
+   "vessel": "cone"
   },
   {
    "id": "uni-gold",
@@ -66,7 +68,8 @@
    ],
    "pair": "ikura-pop",
    "pairtext": "Pairs badly with",
-   "contains": "sea urchin, dairy"
+   "contains": "sea urchin, dairy",
+   "vessel": "bowl"
   },
   {
    "id": "ikura-pop",
@@ -87,7 +90,8 @@
    ],
    "pair": "salmon-swirl",
    "pairtext": "Pairs badly with",
-   "contains": "fish roe, dairy"
+   "contains": "fish roe, dairy",
+   "vessel": "jar"
   },
   {
    "id": "nori-mint",
@@ -108,7 +112,8 @@
    ],
    "pair": "tuna-ripple",
    "pairtext": "Pairs badly with",
-   "contains": "nori (red algae), dairy"
+   "contains": "nori (red algae), dairy",
+   "vessel": "maki"
   },
   {
    "id": "cod-cream",
@@ -129,7 +134,8 @@
    ],
    "pair": "uni-gold",
    "pairtext": "Pairs badly with",
-   "contains": "fish, dairy"
+   "contains": "fish, dairy",
+   "vessel": "tin"
   }
  ]
 }

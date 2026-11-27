@@ -42,7 +42,7 @@ order = re.findall(r'<li><a href="[^"]+\.html"[^>]*><span class="r-name">(.*?)</
 chk("home ranking: order", ",".join(order), ",".join(f["name"] for f in sorted(FL, key=lambda f: -f["cursed"])))
 for i, f in enumerate(FL):
     p = raw(f"{f['id']}.html")
-    chk(f"{f['name']}: fish", re.search(r'<dt>Fish in the tub</dt><dd><span class="n">(\d+)</span>', p).group(1), f["fish"])
+    chk(f"{f['name']}: fish", re.search(r'<dt>Fish inside</dt><dd><span class="n">(\d+)</span>', p).group(1), f["fish"])
     chk(f"{f['name']}: cursed number", re.search(r'<span class="n">(\d+)</span><span class="small"> out of 10', p).group(1), f["cursed"])
     chk(f"{f['name']}: lit meter cells", len(re.findall(r'class="cell on"', p)), f["cursed"])
     chk(f"{f['name']}: position", re.search(r"Flavour (\d+) of (\d+)", p).groups(), (str(i + 1), str(len(FL))))

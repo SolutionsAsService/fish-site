@@ -136,29 +136,58 @@ def _thing(shape, c, ink):
     raise ValueError(shape)
 
 
+def _vessel(kind, hx, ink, scoop):
+    """What the ice cream is served in: a different object for each flavour, drawn under the scoop (y 60 to 116)."""
+    hi, lo, dk = mix(hx, "#FFFFFF", .3), mix(hx, "#000000", .22), mix(hx, "#000000", .38)
+    scales = "".join(f'<path d="M{36 + i * 10} 101 a5 5 0 0 1 10 0" stroke="{hx}" stroke-width="1.8" fill="none"/>' for i in range(5))
+    if kind == "tub":
+        return (f'<rect x="14" y="62" width="92" height="12" rx="5" fill="{dk}"/><path d="M18 72 L102 72 L94 114 L26 114Z" fill="{hx}"/>'
+                f'<path d="M24 72 L38 72 L34 114 L28 114Z" fill="{hi}" opacity=".5"/><path d="M88 72 L102 72 L94 114 L82 114Z" fill="{lo}" opacity=".55"/>'
+                f'<rect x="30" y="82" width="60" height="22" rx="4" fill="{ink}" opacity=".9"/><rect x="35" y="86" width="34" height="3.6" rx="1.8" fill="{hx}"/>{scales}')
+    if kind == "cone":
+        grid = "".join(f'<path d="M{34 + i * 12} 62 L60 116" stroke="{dk}" stroke-width="1.6" opacity=".7"/>' for i in range(5)) + "".join(f'<path d="M{34 + i * 5} {70 + i * 11} L{86 - i * 5} {70 + i * 11}" stroke="{dk}" stroke-width="1.6" opacity=".7"/>' for i in range(4))
+        return f'<path d="M30 62 L90 62 L60 120Z" fill="{hx}"/>' + grid + f'<path d="M30 62 L40 62 L60 120Z" fill="{hi}" opacity=".35"/>'
+    if kind == "bowl":
+        return (f'<path d="M12 66 Q60 136 108 66Z" fill="{hx}"/><path d="M20 70 Q30 94 46 106" stroke="{hi}" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/>'
+                f'<ellipse cx="60" cy="66" rx="48" ry="6" fill="{dk}"/><path d="M30 86 Q60 110 90 86" stroke="{ink}" stroke-width="3" fill="none" opacity=".7"/>'
+                + "".join(f'<circle cx="{40 + i * 10}" cy="{94 + (4 if i in (1, 2) else 0) - (2 if i in (0, 4) else 0)}" r="2" fill="{ink}" opacity=".6"/>' for i in range(5)))
+    if kind == "jar":
+        return (f'<rect x="24" y="64" width="72" height="50" rx="9" fill="{hx}" opacity=".9"/><rect x="24" y="64" width="72" height="50" rx="9" fill="none" stroke="{hx}" stroke-width="3"/>'
+                f'<rect x="20" y="60" width="80" height="12" rx="4" fill="{dk}"/><rect x="30" y="76" width="9" height="34" rx="4.5" fill="#F3EEE2" opacity=".5"/>'
+                f'<rect x="44" y="84" width="46" height="18" rx="3" fill="{ink}" opacity=".9"/><rect x="48" y="88" width="26" height="3.4" rx="1.7" fill="{hx}"/>'
+                + "".join(f'<circle cx="{52 + i * 8}" cy="97" r="2.6" fill="{hx}"/>' for i in range(5)))
+    if kind == "maki":
+        return (f'<rect x="26" y="62" width="68" height="52" rx="12" fill="{dk}"/><rect x="26" y="62" width="68" height="52" rx="12" fill="{hx}" opacity=".35"/>'
+                f'<ellipse cx="60" cy="63" rx="34" ry="7" fill="#F3EEE2"/>' + "".join(f'<circle cx="{44 + i * 8}" cy="{62 + (i % 2) * 3}" r="1.6" fill="{ink}" opacity=".35"/>' for i in range(5))
+                + f'<path d="M26 82 Q60 90 94 82" stroke="{hi}" stroke-width="2" fill="none" opacity=".6"/><path d="M26 96 Q60 104 94 96" stroke="{hi}" stroke-width="2" fill="none" opacity=".6"/>')
+    if kind == "tin":
+        return (f'<rect x="10" y="74" width="100" height="38" rx="10" fill="{hx}"/><rect x="10" y="70" width="100" height="10" rx="5" fill="{dk}"/>'
+                f'<rect x="16" y="82" width="12" height="26" rx="5" fill="{hi}" opacity=".5"/><rect x="92" y="82" width="12" height="26" rx="5" fill="{lo}" opacity=".5"/>'
+                f'<rect x="32" y="88" width="56" height="18" rx="3" fill="{ink}" opacity=".9"/><rect x="37" y="92" width="30" height="3.4" rx="1.7" fill="{hx}"/>'
+                f'<circle cx="100" cy="68" r="7" fill="none" stroke="{dk}" stroke-width="3"/>' + "".join(f'<path d="M{38 + i * 10} 102 a5 5 0 0 1 10 0" stroke="{hx}" stroke-width="1.6" fill="none"/>' for i in range(4)))
+    raise ValueError(kind)
+
+
+SPARKLES = {"salmon": ((12, 22, .9), (112, 34, .7)), "tuna": ((10, 26, .9), (112, 60, .7)), "uni": ((14, 18, .9), (112, 24, .8)), "roe": ((12, 24, .9), (112, 32, .7)),
+            "nori": ((14, 26, .9), (114, 52, .7)), "cod": ((12, 20, .8),)}
+
+
 def glyph(f, size=120, label=None):
-    """One tub with its scoop, 128 x 136 viewBox (headroom for what sticks out). Decorative unless `label` is given."""
+    """One serving with its scoop, 128 x 136 viewBox (headroom for what sticks out). Decorative unless `label` is given."""
     hx = f["hex"]
     scoop = "#F3EEE2"
     ink = GROUND
     rip = "#BDB39C" if f["shape"] == "cod" else hx
-    lid = mix(hx, "#000000", .35)
-    hi, lo = mix(hx, "#FFFFFF", .3), mix(hx, "#000000", .22)
     aria = f'role="img" aria-label="{e(label)}"' if label else 'aria-hidden="true" focusable="false"'
-    scales = "".join(f'<path d="M{36 + i * 10} 101 a5 5 0 0 1 10 0" stroke="{hx}" stroke-width="1.8" fill="none"/>' for i in range(5))
     body = (f'<ellipse cx="60" cy="116" rx="44" ry="3.6" fill="#000" opacity=".28"/>'
             f'<circle cx="60" cy="42" r="28" fill="{scoop}"/>'
             f'<path d="M36 40 Q48 30 60 40 T86 38" stroke="{rip}" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/>'
             f'<path d="M34 51 Q47 43 60 51 T88 49" stroke="{rip}" stroke-width="4.4" stroke-linecap="round" fill="none" opacity=".75"/>'
             f'<g stroke="{GROUND}" stroke-width="2.2" stroke-linejoin="round">{_thing(f["shape"], hx, ink)}</g>'
-            f'<rect x="14" y="62" width="92" height="12" rx="5" fill="{lid}"/>'
-            f'<path d="M18 72 L102 72 L94 114 L26 114Z" fill="{hx}"/>'
-            f'<path d="M24 72 L38 72 L34 114 L28 114Z" fill="{hi}" opacity=".5"/><path d="M88 72 L102 72 L94 114 L82 114Z" fill="{lo}" opacity=".55"/>'
-            f'<rect x="30" y="82" width="60" height="22" rx="4" fill="{GROUND}" opacity=".9"/>'
-            f'<rect x="35" y="86" width="34" height="3.6" rx="1.8" fill="{hx}"/>{scales}'
+            f'{_vessel(f["vessel"], hx, ink, scoop)}'
             f'<g fill="{scoop}"><rect x="29" y="53" width="62" height="9"/><circle cx="31" cy="59" r="8"/><circle cx="45" cy="63" r="8"/><circle cx="60" cy="65" r="8"/><circle cx="75" cy="63" r="8"/><circle cx="89" cy="59" r="8"/>'
             f'<rect x="38" y="62" width="7" height="14" rx="3.5"/><rect x="73" y="64" width="7" height="10" rx="3.5"/></g>'
-            f'{sparkle(12, 22, .9)}{sparkle(112, 30, .7)}{sparkle(104, 4, 1.0)}')
+            + "".join(sparkle(x, y, s) for x, y, s in SPARKLES[f["shape"]]))
     h = round(size * 136 / 128)
     return f'<svg class="glyph" viewBox="-4 -16 128 136" width="{size}" height="{h}" {aria}>{body}</svg>'
 
@@ -195,7 +224,7 @@ def layout(name, title, description, body, crumb=None, wash=None, extra_ld=None,
 <meta property="og:image" content="{DOMAIN}{ogimage}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Six ice cream tubs in a row, each with something from the sea stuck in the scoop: salmon, tuna, sea urchin, salmon roe, nori and cod. Text: Fish Ice Cream, not for sale.">
+<meta property="og:image:alt" content="Six servings of ice cream in a row (a tub, a cone, a bowl, a jar, a sushi roll and a tin), each with something from the sea stuck in the scoop: salmon, tuna, sea urchin, salmon roe, nori and cod. Text: Fish Ice Cream, not for sale.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ld}</script>"""
     robots = "noindex" if name == "404" else "index, follow, max-image-preview:large"
@@ -269,9 +298,9 @@ def page_index():
   <div class="wrap">
     <p class="kicker">A fictional ice cream</p>
     <h1>Fish Ice Cream</h1>
-    <p class="lede">Six flavours, each with something from the sea in it. None of them exist. Open a tub.</p>
+    <p class="lede">Six flavours, each with something from the sea in it. None of them exist. Pick a flavour.</p>
     <ul class="poster" aria-label="The six flavours">{tiles}</ul>
-    <p class="poster-note">Every number here is invented: the fish in each tub, and the score out of 10 for how cursed the site's author finds the flavour. {WORDS[len(FL)].capitalize()} flavours, {WORDS[total_fish]} fish between them, {WORDS[len(zero)]} flavours with none.</p>
+    <p class="poster-note">Every number here is invented: the fish in each one, and the score out of 10 for how cursed the site's author finds the flavour. {WORDS[len(FL)].capitalize()} flavours, {WORDS[total_fish]} fish between them, {WORDS[len(zero)]} flavours with none.</p>
   </div>
 </section>
 <section class="wrap block" aria-labelledby="rank-h">
@@ -281,7 +310,7 @@ def page_index():
 </section>
 <section class="wrap block" aria-labelledby="real-h">
   <h2 id="real-h">What is real and what is not</h2>
-  <p>The flavours, the tubs and the scores are invented, and the pictures are drawings made for this site. A few things on it are true: a sea urchin is not a fish; uni is the Japanese name for sea urchin; nori is usually made from red algae; ikura is salmon roe. <a href="about.html">The about page</a> lists each one and where it comes from.</p>
+  <p>The flavours, the servings and the scores are invented, and the pictures are drawings made for this site. A few things on it are true: a sea urchin is not a fish; uni is the Japanese name for sea urchin; nori is usually made from red algae; ikura is salmon roe. <a href="about.html">The about page</a> lists each one and where it comes from.</p>
 </section>"""
     return layout("index", "Fish Ice Cream: six fictional flavours, none for sale",
                   f"A fictional ice cream with fish in it: six invented flavours, {WORDS[total_fish]} fish between them, none for sale. Do not eat.", body)
@@ -298,14 +327,14 @@ def page_flavour(i):
     body = f"""<article class="wrap flavour">
   <p class="crumb"><a href="index.html">Flavours</a> <span aria-hidden="true">/</span> {e(f["name"])}</p>
   <div class="f-grid">
-    <div class="f-art">{glyph(f, 320, label=f"A tub of {f['name']} ice cream: a cream scoop on top with {f['shape'] if f['shape'] not in ('roe', 'nori', 'uni') else {'roe': 'a heap of orange salmon roe', 'nori': 'a torn sheet of nori', 'uni': 'a spiky sea urchin'}[f['shape']]} stuck in it, drawn in {f['name'].split()[0].lower()} colours. Drawing, not a photograph.")}</div>
+    <div class="f-art">{glyph(f, 320, label=f"A {f['vessel']} of {f['name']} ice cream: a cream scoop on top with {f['shape'] if f['shape'] not in ('roe', 'nori', 'uni') else {'roe': 'a heap of orange salmon roe', 'nori': 'a torn sheet of nori', 'uni': 'a spiky sea urchin'}[f['shape']]} stuck in it, drawn in {f['name'].split()[0].lower()} colours. Drawing, not a photograph.")}</div>
     <div class="f-text">
       <p class="kicker">Flavour {i + 1} of {len(FL)} · fictional</p>
       <h1>{e(f["name"])}</h1>
       <p class="tag">{e(f["tag"])}</p>
       {paras}
       <dl class="facts">
-        <div><dt>Fish in the tub</dt><dd><span class="n">{f["fish"]}</span> <span class="small">{fishline}</span></dd></div>
+        <div><dt>Fish inside</dt><dd><span class="n">{f["fish"]}</span> <span class="small">{fishline}</span></dd></div>
         <div><dt>Cursedness</dt><dd>{meter(f["cursed"], f["hex"])} <span class="n">{f["cursed"]}</span><span class="small"> out of 10, rated by the site's author</span></dd></div>
       </dl>
       <h2>Ingredients</h2>
@@ -322,7 +351,7 @@ def page_flavour(i):
   </nav>
 </article>"""
     return layout(f["id"], f"{f['name']}: a fictional fish ice cream flavour · Fish Ice Cream",
-                  f"{f['name']}: {f['tag']} Fictional flavour {i + 1} of {len(FL)}: {f['fish']} fish in the tub, cursedness {f['cursed']} out of 10. Not for sale, do not eat.", body,
+                  f"{f['name']}: {f['tag']} Fictional flavour {i + 1} of {len(FL)}: {f['fish']} fish inside, cursedness {f['cursed']} out of 10. Not for sale, do not eat.", body,
                   crumb=f["name"], wash=(wash, f["hex"]))
 
 
@@ -342,7 +371,7 @@ def page_about():
     body = f"""<article class="wrap prose">
   <p class="kicker">About</p>
   <h1>Is it real? No.</h1>
-  <p>Fish Ice Cream is a joke. The flavours, the tubs, the fish counts and the cursedness scores are invented; the pictures are drawings made for this site, not photographs of food. No product exists, nothing is for sale, and nobody is asking you to eat anything.</p>
+  <p>Fish Ice Cream is a joke. The flavours, the servings, the fish counts and the cursedness scores are invented; the pictures are drawings made for this site, not photographs of food. No product exists, nothing is for sale, and nobody is asking you to eat anything.</p>
   <p><strong>Do not eat it.</strong> If you do make something like it, check for fish and dairy allergies first: each flavour page lists what it says is in the tub.</p>
   <h2 id="true">What is true on this site</h2>
   <p>Four plain facts, each with where it comes from:</p>
@@ -352,7 +381,7 @@ def page_about():
   <ul class="swatches">{sw}</ul>
   <p>The closest pair of hues on the site is {de_min:.0f} apart (CIE76), and the wasabi-green signal colour used for warnings is held back for that one job. Every colour sits on the same deep-water ground, and a flavour page tints that ground with its own colour. The site has one dark colour scheme.</p>
   <h2 id="made">How it is made</h2>
-  <p>It is a static site: no framework and nothing to install. <code>_src/build.py</code> draws every tub as inline SVG from <code>_src/data/flavours.json</code> and checks its own links, contrast and figures; <code>_src/check_figures.py</code> recomputes the numbers a second way. Code is MIT. Made by SolutionsAsService.</p>
+  <p>It is a static site: no framework and nothing to install. <code>_src/build.py</code> draws every serving as inline SVG from <code>_src/data/flavours.json</code> and checks its own links, contrast and figures; <code>_src/check_figures.py</code> recomputes the numbers a second way. Code is MIT. Made by SolutionsAsService.</p>
   <p>In the text, numbers below ten are spelled out when they count things; scores and fish counts in the stats are digits.</p>
   <p><a class="src" href="https://github.com/SolutionsAsService/fish-site">Source code on GitHub</a></p>
 </article>"""
